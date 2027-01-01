@@ -370,7 +370,6 @@ async function getSongFromDB(key) {
   });
 }
 
-/* 🔥 تخزين الأغاني في الخلفية بهدوء */
 let cachedSongs = {};
 
 async function prepareSongsSilently() {
@@ -487,7 +486,6 @@ async function unlock(accountKey) {
 
   page.style.display = "block";
 
-  // 🔥 تشغيل الأغنية من الذاكرة أو IndexedDB أو الرابط
   let audioUrl = cachedSongs[account.songKey];
   if (!audioUrl) {
     try {
@@ -618,10 +616,8 @@ function stopMusicNotes() {
 
 goHome();
 
-/* 🔥 تحميل وتخزين الأغاني في الخلفية بهدوء */
 prepareSongsSilently();
 
-/* تسجيل Service Worker */
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js")
